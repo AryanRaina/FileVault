@@ -1,0 +1,23 @@
+# Env and local configs
+.env
+.air.toml
+
+# Local data and temp
+data/
+tmp/
+
+# Binaries and build artifacts
+server
+server.exe
+main.exe
+*.test
+coverage.out
+
+# Logs
+*.log
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

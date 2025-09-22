@@ -1,0 +1,82 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: filevault-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: filevault
+    ports:
+      - "5432:5432" # optional: expose for local tools
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d filevault"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: filevault-redis
+    ports:
+      - "6379:6379" # optional: expose for local tools
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: filevault-backend
+    environment:
+      # Backend configuration
+      DATABASE_URL: postgres://postgres:postgres@db:5432/filevault?sslmode=disable
+      REDIS_ADDR: redis:6379
+      STORAGE_PATH: /app/data/storage
+      JWT_SECRET: change-me
+      # Comma-separated list of allowed origins (set to your frontend origin in prod)
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      # Enable only locally to bootstrap first admin; remove/disable in production
+      ALLOW_PROMOTE_FIRST: "true"
+      # Optional rate limits (defaults: 2 rps, 0 burst)
+      # RATE_RPS: "2"
+      # RATE_BURST: "0"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./backend/data/storage:/app/data/storage
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Use localhost so the browser can reach the backend from the host network
+        NEXT_PUBLIC_API_URL: http://localhost:9090
+    container_name: filevault-frontend
+    environment:
+      # This influences runtime env reads; build-time arg above embeds the URL into the app
+      NEXT_PUBLIC_API_URL: http://localhost:9090
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+    driver: local

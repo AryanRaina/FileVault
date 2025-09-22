@@ -1,0 +1,29 @@
+# Keep Docker build context lean for Next.js app
+node_modules
+.next
+out
+.vercel
+.turbo
+coverage
+
+# Env and git
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+
+# Logs and temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+tmp
+**/tmp
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,17 @@
+tmp
+**/tmp
+**/*.log
+**/.env*
+data/storage
+server
+server.exe
+main.exe
+node_modules
+.git
+
+# coverage and editor/OS junk
+coverage.out
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

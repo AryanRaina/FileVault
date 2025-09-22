@@ -1,0 +1,49 @@
+###############################################################################
+# Root ignore for monorepo (frontend + backend)
+###############################################################################
+
+# Local temp and logs
+tmp/
+**/tmp/
+*.log
+**/*.log
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Env files (never commit secrets)
+.env
+.env.*
+.env.example
+
+# Node/Next.js
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+.vercel/
+**/.vercel/
+out/
+**/out/
+.turbo/
+**/.turbo/
+coverage/
+**/coverage/
+
+# Go
+*.exe
+*.test
+coverage.out
+backend/server
+backend/server.exe
+backend/main.exe
+
+# App data
+backend/data/
+backend/data/storage/
+
+# Package managers (keep lockfiles tracked for reproducible builds)
+# Intentionally not ignoring package-lock.json / yarn.lock / pnpm-lock.yaml

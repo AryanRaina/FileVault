@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+.git
+.gitignore
+tmp
+**/tmp
+**/*.log
+**/.env*
+backend/data/storage
+frontend/.next
+frontend/.turbo
+frontend/out
+frontend/.vercel
